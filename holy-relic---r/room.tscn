@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://b0xx6nrx35yfb"]
+
+[ext_resource type="Script" uid="uid://c3g3c14fii1d7" path="res://room.gd" id="1_bisa2"]
+[ext_resource type="Texture2D" uid="uid://c0qr1xnl6texp" path="res://Map.png" id="2_4o3f6"]
+[ext_resource type="PackedScene" uid="uid://cvv42auuftc8e" path="res://villager.tscn" id="3_4o3f6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikg1c"]
+size = Vector2(872.8125, 167.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v5vuv"]
+size = Vector2(836.21875, 198.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ka7wq"]
+size = Vector2(144, 465.41602)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5k2b"]
+size = Vector2(166.5, 414.16504)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f6pdc"]
+size = Vector2(248, 73.78125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cv3p"]
+size = Vector2(206.5, 100.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01y1d"]
+size = Vector2(93.5, 255)
+
+[node name="Room" type="Node2D" unique_id=633829865]
+script = ExtResource("1_bisa2")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=50958094]
+position = Vector2(2, 1)
+texture = ExtResource("2_4o3f6")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=84839875]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=786418375]
+position = Vector2(408, 99)
+shape = SubResource("RectangleShape2D_ikg1c")
+
+[node name="Top2" type="CollisionShape2D" parent="Walls" unique_id=324897033]
+position = Vector2(1517, 90)
+shape = SubResource("RectangleShape2D_ikg1c")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=1533374830]
+position = Vector2(422, 1088)
+shape = SubResource("RectangleShape2D_v5vuv")
+
+[node name="Bottom2" type="CollisionShape2D" parent="Walls" unique_id=1474681217]
+position = Vector2(1487.8906, 1090)
+shape = SubResource("RectangleShape2D_v5vuv")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1578007143]
+position = Vector2(1850, 942.1387)
+shape = SubResource("RectangleShape2D_ka7wq")
+
+[node name="Right2" type="CollisionShape2D" parent="Walls" unique_id=167742356]
+position = Vector2(1846, 245.29199)
+shape = SubResource("RectangleShape2D_ka7wq")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=751699382]
+position = Vector2(87, 932.0825)
+shape = SubResource("RectangleShape2D_x5k2b")
+
+[node name="Left2" type="CollisionShape2D" parent="Walls" unique_id=1539323867]
+position = Vector2(75, 244.83496)
+shape = SubResource("RectangleShape2D_x5k2b")
+
+[node name="Doors" type="Node2D" parent="." unique_id=1845473898]
+
+[node name="DoorUp" type="Area2D" parent="Doors" unique_id=1569304583]
+
+[node name="Top" type="CollisionShape2D" parent="Doors/DoorUp" unique_id=1803078625]
+position = Vector2(962, 45)
+shape = SubResource("RectangleShape2D_f6pdc")
+
+[node name="DoorDown" type="Area2D" parent="Doors" unique_id=1978118615]
+
+[node name="Down" type="CollisionShape2D" parent="Doors/DoorDown" unique_id=1730003562]
+position = Vector2(956, 1140)
+shape = SubResource("RectangleShape2D_8cv3p")
+
+[node name="DoorRight" type="Area2D" parent="Doors" unique_id=2097472739]
+
+[node name="Right" type="CollisionShape2D" parent="Doors/DoorRight" unique_id=973898978]
+position = Vector2(1873, 605.9531)
+shape = SubResource("RectangleShape2D_01y1d")
+
+[node name="DoorLeft" type="Area2D" parent="Doors" unique_id=416074500]
+
+[node name="Left" type="CollisionShape2D" parent="Doors/DoorLeft" unique_id=2053286024]
+position = Vector2(48, 587.5)
+shape = SubResource("RectangleShape2D_01y1d")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1641203044]
+
+[node name="FromUp" type="Marker2D" parent="SpawnPoints" unique_id=1865303237]
+position = Vector2(970, 223)
+
+[node name="FromDown" type="Marker2D" parent="SpawnPoints" unique_id=473682505]
+position = Vector2(963, 986)
+
+[node name="FromLeft" type="Marker2D" parent="SpawnPoints" unique_id=1556077659]
+position = Vector2(198, 608)
+
+[node name="FromRight" type="Marker2D" parent="SpawnPoints" unique_id=817498482]
+position = Vector2(1721, 611)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=43338832]
+
+[node name="Villager" parent="Enemies" unique_id=2113172226 instance=ExtResource("3_4o3f6")]
+position = Vector2(307, 318)

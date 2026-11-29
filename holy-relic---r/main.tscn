@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dns7e1oce7urq"]
+
+[ext_resource type="Script" uid="uid://bdbxl2l1877a8" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d0352u8mi7d8o" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="AudioStream" uid="uid://b7j7ma4cmjbny" path="res://music.mp3" id="3_h2yge"]
+
+[node name="Main" type="Node2D" unique_id=1200027290]
+script = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." unique_id=63571343 instance=ExtResource("2_h2yge")]
+position = Vector2(495, 305)
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1977937319]
+stream = ExtResource("3_h2yge")
+volume_db = -10.035
+autoplay = true

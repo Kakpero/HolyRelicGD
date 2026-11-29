@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cvv42auuftc8e"]
+
+[ext_resource type="Script" uid="uid://e0kw8f4lqnj2" path="res://villager.gd" id="1_sbtgs"]
+[ext_resource type="Texture2D" uid="uid://cy3o7tr5pc0p8" path="res://Villager.webp" id="2_kyemj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ikg1c"]
+radius = 17.0
+height = 54.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f6pdc"]
+radius = 21.0
+height = 166.0
+
+[node name="Villager" type="CharacterBody2D" unique_id=2113172226]
+motion_mode = 1
+script = ExtResource("1_sbtgs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=996263723]
+position = Vector2(-12, 7)
+scale = Vector2(0.5, 0.541)
+texture = ExtResource("2_kyemj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1076764245]
+position = Vector2(-34, -10)
+shape = SubResource("CapsuleShape2D_ikg1c")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2137032869]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2013718068]
+position = Vector2(-32, 0)
+shape = SubResource("CapsuleShape2D_f6pdc")
